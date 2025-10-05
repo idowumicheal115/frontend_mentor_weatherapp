@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Weather app</title>
+  <link rel="stylesheet" href="./weather.css">
+
+</head>
+
+<body>
+
+  <header class="header wrapper">
+    <div class="header__content">
+      <a class="header__homelink" href="/">
+        <img class="header__logo" src="./assets/images/logo.svg" alt="Weather Now Home" width="197" height="40">
+      </a>
+
+      <select class="dropdown header__dropdown" name="units" id="ddlUnits">
+        <option value="">Units</option>
+        <option value="C">&deg;C</option>
+        <option value="F">&deg;F</option>
+      </select>
+    </div>
+
+  </header>
+
+  <main id="main" class="main wrapper">
+
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">How's the sky looking today?</h1>
+
+        <div class="hero__search">
+          <input class="hero__textbox" type="text" name="search" id="txtSearch" placeholder="Search for a place...">
+          <button id="btnSearch" class="hero__button" type="submit">Search</button>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="dashboard">
+      <section class="current">
+        <div class="current__weather">
+          <div class="current__location">
+            <div id="dvCityCountry" class="current__city"></div>
+            <div id="dvCurrDate" class="current__date"></div>
+          </div>
+          <div class="current__info">
+            <img class="current__icon" src="./assets/images/icon-sunny.webp" alt="" width="320" height="320">
+            <div class="current__temp"><span id="dvCurrTemp"></span>&deg;</div>
+          </div>
+        </div>
+        <div class="current__conditions">
+          <div class="block current__condition">
+            <p class="current__condition-title">Feels Like</p>
+            <p class="current__condition-value"><span id="pFeelsLike"></span>&deg;</p>
+          </div>
+          <div class="block current__condition">
+            <p class="current__condition-title">Humidity</p>
+            <p class="current__condition-value"><span id="pHumidity"></span>%</p>
+          </div>
+          <div class="block current__condition">
+            <p class="current__condition-title">Wind</p>
+            <p id="pWind" class="current__condition-value"></p>
+          </div>
+          <div class="block current__condition">
+            <p class="current__condition-title">Precipitation</p>
+            <p id="pPrecipitation" class="current__condition-value"></p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="daily">
+        <h2 class="section__title daily__title">Daily forecast</h2>
+        <div class="daily__forecast">
+          <div id="dvForecastDay1" class="block daily__day"></div>
+          <div id="dvForecastDay2" class="block daily__day"></div>
+          <div id="dvForecastDay3" class="block daily__day"></div>
+          <div id="dvForecastDay4" class="block daily__day"></div>
+          <div id="dvForecastDay5" class="block daily__day"></div>
+          <div id="dvForecastDay6" class="block daily__day"></div>
+          <div id="dvForecastDay7" class="block daily__day"></div>
+        </div>
+      </section>
+
+      <section class="hourly">
+
+        <div class="hourly__content">
+          <div class="hourly__header">
+            <h2 class="section__title hourly__title">Hourly forecast</h2>
+            <select class="dropdown hourly__select" name="hourly__select" id="ddlDay"></select>
+          </div>
+
+          <div class="hourly__hours">
+            <div id="dvForecastHour1" class="hourly__hour"></div>
+            <div id="dvForecastHour2" class="hourly__hour"></div>
+            <div id="dvForecastHour3" class="hourly__hour"></div>
+            <div id="dvForecastHour4" class="hourly__hour"></div>
+            <div id="dvForecastHour5" class="hourly__hour"></div>
+            <div id="dvForecastHour6" class="hourly__hour"></div>
+            <div id="dvForecastHour7" class="hourly__hour"></div>
+            <div id="dvForecastHour8" class="hourly__hour"></div>
+            <div id="dvForecastHour9" class="hourly__hour"></div>
+            <div id="dvForecastHour10" class="hourly__hour"></div>
+            <div id="dvForecastHour11" class="hourly__hour"></div>
+            <div id="dvForecastHour12" class="hourly__hour"></div>
+            <div id="dvForecastHour13" class="hourly__hour"></div>
+            <div id="dvForecastHour14" class="hourly__hour"></div>
+            <div id="dvForecastHour15" class="hourly__hour"></div>
+            <div id="dvForecastHour16" class="hourly__hour"></div>
+            <div id="dvForecastHour17" class="hourly__hour"></div>
+            <div id="dvForecastHour18" class="hourly__hour"></div>
+            <div id="dvForecastHour19" class="hourly__hour"></div>
+            <div id="dvForecastHour20" class="hourly__hour"></div>
+            <div id="dvForecastHour21" class="hourly__hour"></div>
+            <div id="dvForecastHour22" class="hourly__hour"></div>
+            <div id="dvForecastHour23" class="hourly__hour"></div>
+            <div id="dvForecastHour24" class="hourly__hour"></div>
+          </div>
+        </div>
+
+
+      </section>
+    </div>
+
+
+  </main>
+
+  <!-- Units
+
+  Switch to Imperial/Metric
+
+  Temperature
+
+  Celsius (°C)
+  Fahrenheit (°F)
+
+  Wind Speed
+
+  km/h
+  mph
+
+  Precipitation
+
+  Millimeters (mm)
+  Inches (in)
+
+  
+
+  Search for a city, e.g., New York
+  Search
+
+  Feels like
+
+  Humidity
+
+  Wind  
+  
+  Precipitation
+
+  Daily forecast
+
+  Hourly forecast
+  Insert hourly forecast for the selected day here -->
+
+
+<script src="./app.js"></script>
+<!---->
+<script>
+(function () {
+  document.addEventListener("DOMContentLoaded", () => {
+    const ids = {
+      toggle: "wnChatToggle",
+      popup: "wnChatPopup",
+      close: "wnChatClose",
+      messages: "wnChatMessages",
+      input: "wnChatInput",
+      send: "wnChatSend",
+      style: "wnChatStyle"
+    };
+
+    // --- Inject CSS ---
+    if (!document.getElementById(ids.style)) {
+      const css = `
+      /* Weather Chatbox — Independent, Bug-Free Version */
+      #${ids.toggle} {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #4e46e5;
+        color: #fff;
+        font-size: 26px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+        z-index: 999999;
+      }
+
+      #${ids.popup} {
+        position: fixed;
+        bottom: 95px;
+        right: 24px;
+        width: 350px;
+        height: 460px;
+        max-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        background: #121226;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        color: #fff;
+        z-index: 999999;
+      }
+
+      #${ids.popup}.hidden { display: none; }
+
+      #${ids.popup} .wn-header {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(90deg, #4e46e5, #6d5bf6);
+        padding: 10px 14px;
+      }
+      #${ids.popup} .wn-header h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+      }
+      #${ids.popup} .wn-header button {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      #${ids.messages} {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        background: #1a1a2b;
+      }
+
+      .wn-msg {
+        margin: 8px 0;
+        padding: 8px 12px;
+        border-radius: 12px;
+        max-width: 80%;
+        font-size: 14px;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+      .wn-msg.user {
+        background: #4e46e5;
+        color: #fff;
+        margin-left: auto;
+      }
+      .wn-msg.bot {
+        background: #2c2c3b;
+        color: #fff;
+        margin-right: auto;
+      }
+
+      #${ids.popup} .wn-input {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background: #0f0f1a;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+
+      #${ids.input} {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        color: #fff;
+        background: #1c1c2b;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+      }
+
+      #${ids.send} {
+        background: #4e46e5;
+        color: #fff;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-left: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      `;
+      const style = document.createElement("style");
+      style.id = ids.style;
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
+
+    // --- Inject HTML ---
+    if (!document.getElementById(ids.toggle)) {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+        <button id="${ids.toggle}" title="Open chat">💬</button>
+        <div id="${ids.popup}" class="hidden">
+          <div class="wn-header">
+            <h3>Weather Assistant</h3>
+            <button id="${ids.close}">✖</button>
+          </div>
+          <div id="${ids.messages}"></div>
+          <div class="wn-input">
+            <input id="${ids.input}" type="text" placeholder="Ask about weather..." />
+            <button id="${ids.send}">Send</button>
+          </div>
+        </div>
+        `
+      );
+    }
+
+    // --- Get Elements ---
+    const popup = document.getElementById(ids.popup);
+    const toggle = document.getElementById(ids.toggle);
+    const close = document.getElementById(ids.close);
+    const messages = document.getElementById(ids.messages);
+    const input = document.getElementById(ids.input);
+    const send = document.getElementById(ids.send);
+
+    // --- Toggle Chat ---
+    toggle.addEventListener("click", () => {
+      popup.classList.toggle("hidden");
+      if (!popup.classList.contains("hidden")) input.focus();
+    });
+    close.addEventListener("click", () => popup.classList.add("hidden"));
+
+    // --- Message Helpers ---
+    function addMessage(text, sender = "bot") {
+      const msg = document.createElement("div");
+      msg.className = `wn-msg ${sender}`;
+      msg.textContent = text;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+      addMessage("...", "bot");
+
+      const reply = await getBotReply(text);
+      const loading = messages.querySelector(".wn-msg.bot:last-child");
+      if (loading && loading.textContent === "...") loading.remove();
+      addMessage(reply, "bot");
+    }
+
+    send.addEventListener("click", sendMessage);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    // --- Bot Logic ---
+    async function getBotReply(text) {
+      const msg = text.toLowerCase();
+      if (msg.includes("hello") || msg.includes("hi"))
+        return "Hello! Ask me about the weather anywhere, e.g. 'weather in Paris'.";
+
+      const match = msg.match(/weather in ([a-z\s]+)/i);
+      if (match) return await getWeather(match[1]);
+
+      if (msg.includes("weather")) return "Please specify a city, e.g. 'weather in London'.";
+
+      return "I can help with weather info. Try: 'weather in New York'.";
+    }
+
+    async function getWeather(city) {
+      try {
+        const geo = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(city)}`
+        );
+        const geoData = await geo.json();
+        if (!geoData.length) return `Couldn't find ${city}.`;
+
+        const { lat, lon, display_name } = geoData[0];
+        const weather = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+        );
+        const data = await weather.json();
+        const w = data.current_weather;
+        if (!w) return "No weather data available.";
+        return `In ${display_name.split(",")[0]}: ${Math.round(w.temperature)}°C, wind ${w.windspeed} km/h.`;
+      } catch (e) {
+        return "Error fetching weather data.";
+      }
+    }
+
+    // --- Greeting ---
+    addMessage("Hi! Ask me 'weather in <city>' or just 'weather'.", "bot");
+  });
+})();
+</script>
+
+<!---end of chatbox-->
+</body>
+
+
+</html>
